@@ -1,0 +1,29 @@
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    # Dev server from the bind-mounted source, so edits show up without a rebuild.
+    command: ['sh', '-ec', 'npm install --no-audit --no-fund && exec npm run dev']
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./:/app
+      - eventide_node_modules:/app/node_modules
+    environment:
+      - BASE44_PREVIEW_MODE
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+    labels:
+      base44.project: Eventide
+      base44.kind: web
+      base44.port: '3000'
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q --spider http://127.0.0.1:3000/ || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 40s
+    restart: on-failure
+
+volumes:
+  eventide_node_modules:
