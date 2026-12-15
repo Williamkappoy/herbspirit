@@ -1,3 +1,10 @@
+# Node / Vite
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+*.local
+
 # Built application files
 *.apk
 *.ap_
